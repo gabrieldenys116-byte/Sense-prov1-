@@ -8,27 +8,33 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Baixar arquivos
+        uses: actions/checkout@v4
 
       - name: Extrair projeto
         run: |
           unzip -o SensiGameSpacePro.zip -d extraido
-          cp -R extraido/SensiGameSpacePro/. .sed -i 's/getSystemService(ClipboardManager.class)/getSystemService(android.content.ClipboardManager.class)/g' app/src/main/java/com/sensi/gamespace/MainActivity.java
+          cp -R extraido/SensiGameSpacePro/. .
+          sed -i 's/getSystemService(ClipboardManager.class)/getSystemService(android.content.ClipboardManager.class)/g' app/src/main/java/com/sensi/gamespace/MainActivity.java
 
-      - uses: actions/setup-java@v4
+      - name: Configurar Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.14.3
 
-      - name: Compilar APK
+      - name: Gerar APK
         run: gradle assembleDebug --no-daemon
 
-      - uses: actions/upload-artifact@v4
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
         with:
           name: SensiGameSpacePro-apk
           path: app/build/outputs/apk/debug/app-debug.apk
