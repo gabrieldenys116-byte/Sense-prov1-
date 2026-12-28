@@ -14,7 +14,7 @@ jobs:
       - name: Extrair projeto
         run: |
           unzip -o SensiGameSpacePro.zip -d extraido
-          cp -R extraido/SensiGameSpacePro/. .
+          cp -R extraido/SensiGameSpacePro/. .sed -i 's/getSystemService(ClipboardManager.class)/getSystemService(android.content.ClipboardManager.class)/g' app/src/main/java/com/sensi/gamespace/MainActivity.java
 
       - uses: actions/setup-java@v4
         with:
